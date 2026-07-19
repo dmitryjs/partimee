@@ -1,0 +1,27 @@
+---
+description: Core Partimee product and engineering invariants
+alwaysApply: true
+---
+
+# Partimee core
+
+Partimee curates part-time / freelance / contract jobs. Docs live in `docs/`.
+
+## Hard rules
+
+- Do not auto-publish jobs. Publication is always a manual admin action.
+- Collectors may write only `radar_posts`, never published `jobs`.
+- Creating a job from radar always creates `status = draft`.
+- Service Role never runs in the browser or Client Components.
+- Never disable RLS.
+- Secrets only in environment variables — never in git or client bundles.
+- Mobile-first for public UI; follow Figma (`docs/FIGMA_TO_CODE.md`).
+- Prefer existing components; do not duplicate.
+- No drive-by refactors or unrelated file edits.
+- Do not install deps, create DB, or deploy unless the user asks.
+
+## Default stack
+
+Next.js App Router, TypeScript, Tailwind, shadcn/ui, Supabase Auth + PostgreSQL, Docker/standalone on Beget.
+
+When unsure, read `docs/ARCHITECTURE.md` before coding.

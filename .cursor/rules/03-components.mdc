@@ -1,0 +1,21 @@
+---
+description: Component reuse, shadcn placement, no duplicates
+globs: src/components/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Components
+
+- Prefer `components/ui` (shadcn) before creating new primitives.
+- Feature UI: `components/jobs`, `components/admin`, shared in `components/shared`.
+- Do not create a second button/card/input when one exists — extend or compose.
+- Keep Client Components small; push data work to server parents.
+- Name clearly; no copy-paste clones with slight renames.
+
+```tsx
+// BAD — duplicate Button under another name
+export function PrimaryButton(...) { /* copy of ui/button */ }
+
+// GOOD — compose existing ui/button
+import { Button } from "@/components/ui/button"
+```

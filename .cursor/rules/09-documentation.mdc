@@ -1,0 +1,13 @@
+---
+description: Keep docs accurate when architecture or flows change
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+# Documentation
+
+- Source of truth: `docs/*.md` + `.cursor/rules/*.mdc`.
+- When changing architecture, schema, routes, or publish flow, update the matching doc in the same change.
+- Prefer short, actionable docs; avoid speculative frameworks.
+- Do not delete docs without replacing the guidance elsewhere.
+- New product constraints belong in `PRODUCT.md` / `ARCHITECTURE.md` first.

@@ -1,0 +1,24 @@
+---
+description: App Router layers, RSC defaults, route separation
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Architecture
+
+- Server Components by default. `"use client"` only for state, events, or browser APIs.
+- Public routes under `src/app/(public)/`; admin under `src/app/admin/`.
+- DB access and collectors live in `src/server/**` (and `src/lib/supabase/**` used from server).
+- `src/app/api/**` stays thin — call `src/server`.
+- Components must not import Service Role or collector modules.
+- Avoid new abstraction layers (`repositories`, DDD trees) unless clearly needed.
+- Match `docs/PROJECT_STRUCTURE.md` and `docs/ARCHITECTURE.md`.
+
+```ts
+// BAD — fetch + Service Role in a Client Component
+"use client"
+const supabase = createClient(url, serviceRoleKey)
+
+// GOOD — Server Component → server module
+import { listPublishedJobs } from "@/server/jobs/list"
+```

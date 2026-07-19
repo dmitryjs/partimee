@@ -1,0 +1,15 @@
+---
+description: Figma-driven public UI; mobile-first; no freestyle redesign
+globs: src/app/(public)/**/*.{ts,tsx}, src/components/jobs/**/*.{ts,tsx}, src/components/shared/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Figma → UI
+
+- Implement public screens from Figma; do not invent layout, color, or type.
+- Mobile viewport is primary; build phone-first, then larger breakpoints.
+- Admin without Figma: utilitarian shadcn forms/tables (`docs/UI_SPEC.md`).
+- Allowed extras: quiet loading/empty/error states; a11y labels/focus.
+- Forbidden: redesign “to look better”; extra badges/cards not in Figma.
+
+See `docs/FIGMA_TO_CODE.md` and `docs/UI_SPEC.md`.

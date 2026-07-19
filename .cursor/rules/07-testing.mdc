@@ -1,0 +1,17 @@
+---
+description: Required tests for publish, radar, auth invariants
+globs: **/*.{test,spec}.{ts,tsx}, **/e2e/**/*
+alwaysApply: false
+---
+
+# Testing
+
+Cover at least:
+
+1. Radar → job creates `draft`.
+2. Collectors cannot create `published` jobs.
+3. Public list/detail only show `published`.
+4. `/admin` blocked for anon and non-admin.
+5. Duplicate radar external id does not double-insert.
+
+Do not run tests against production data/keys. See `docs/TESTING.md`.

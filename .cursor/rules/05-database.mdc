@@ -1,0 +1,15 @@
+---
+description: Schema conventions, statuses, migration discipline
+globs: supabase/**/*, src/server/**/*.{ts,tsx}, src/types/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Database
+
+- Follow `docs/DATABASE.md`: `jobs`, `job_sources`, `radar_posts`, `admin_users`.
+- Job statuses: `draft` | `published` | `archived`. Publish only via admin app action.
+- Radar statuses: `new` | `skipped` | `converted` | `duplicate`.
+- Dedup via partial uniques on `(source_id, external_id)` / `(source_id, content_hash)` — not global `content_hash`.
+- No secrets in columns; use env for API keys.
+- Every schema change ships with matching RLS (`docs/AUTH_AND_RLS.md`).
+- Prefer archive over hard-delete for jobs.

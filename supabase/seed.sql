@@ -1,0 +1,14 @@
+-- Partimee seed
+-- No test data and no hardcoded user UUIDs.
+--
+-- How to create the first owner (manual ops step):
+-- 1. Register a user via Supabase Auth (Dashboard or app login).
+-- 2. Copy that user's id from auth.users.
+-- 3. Insert the admin row with role owner, for example in the SQL editor
+--    (as postgres / service role — bypasses RLS for bootstrap):
+--
+--    insert into public.admin_users (user_id, role)
+--    values ('<auth-user-uuid>', 'owner');
+--
+-- Do not create a function that promotes users by email.
+-- Do not insert a sample administrator in this file.

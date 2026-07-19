@@ -1,0 +1,15 @@
+---
+description: Radar collectors, allowlist, draft-only conversion
+globs: src/server/collectors/**/*, src/server/radar/**/*, src/server/sources/**/*, src/features/radar/**/*, src/app/admin/radar/**/*
+alwaysApply: false
+---
+
+# Radar
+
+- Collect only allowlisted, enabled sources (`docs/SAFE_SOURCES.md`).
+- Collectors insert/update `radar_posts` only — never publish jobs.
+- Convert via `public.convert_radar_post_to_job` (atomic): always creates `draft`.
+- Dedup: partial uniques on `(source_id, external_id)` or `(source_id, content_hash)`.
+- Soft-fail per source; no ToS-violating scraping or keys in DB/git.
+
+See `docs/RADAR.md` and `docs/DATABASE.md`.

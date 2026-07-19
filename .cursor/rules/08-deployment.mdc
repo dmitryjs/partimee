@@ -1,0 +1,13 @@
+---
+description: Docker, standalone output, Beget, secrets at runtime
+globs: Dockerfile*, docker-compose*.{yml,yaml}, next.config.*, **/deploy/**
+alwaysApply: false
+---
+
+# Deployment
+
+- Next.js `output: 'standalone'`; deploy via Docker on Beget.
+- Inject secrets at runtime — do not bake `.env` into images.
+- No Service Role in image build args that become client env.
+- Document host/port/proxy assumptions in `docs/DEPLOY_BEGET.md`.
+- Do not configure production deploy unless the user asks.

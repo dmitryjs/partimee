@@ -1,0 +1,17 @@
+---
+description: Supabase Auth, RLS, Service Role boundaries
+globs: src/lib/supabase/**/*.{ts,tsx}, src/server/**/*.{ts,tsx}, src/app/admin/**/*.{ts,tsx}, src/features/auth/**/*.{ts,tsx}, src/proxy.ts, src/app/login/**/*
+alwaysApply: false
+---
+
+# Supabase security
+
+- RLS always on; never disable it.
+- Anon/public: read `jobs` only where `status = 'published'`.
+- Proxy: cookie refresh + `getClaims` only — no `admin_users`, no Service Role.
+- Admin authorization: `requireAdmin()` / `admin_users` in server layout or actions.
+- Use `getUser()` / `getClaims()` for identity — not `getSession()`.
+- `SUPABASE_SERVICE_ROLE_KEY` only in `src/lib/supabase/admin.ts` (`server-only`).
+- Never prefix Service Role with `NEXT_PUBLIC_`.
+
+See `docs/AUTH_AND_RLS.md`.
